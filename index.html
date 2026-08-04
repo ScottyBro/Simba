@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SIMBA — Africa's AI-Native Human Capital Operating System</title>
+<meta name="description" content="SIMBA is an AI-native Human Capital Operating System connecting identity, skills, learning, productive finance and employment through one intelligent, person-centred infrastructure. Designed for Africa. Built for the World." />
+<meta name="theme-color" content="#0D253A" />
+
+<!-- Open Graph -->
+<meta property="og:title" content="SIMBA — Building Africa's AI-Native Human Capital Operating System" />
+<meta property="og:description" content="One Trusted Identity. One Human Capital Case. One Intelligent Journey." />
+<meta property="og:type" content="website" />
+
+<!-- Fonts: preconnect + display=swap keeps first paint fast on low-bandwidth networks -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --navy:#0D253A;        /* Deep Sovereign Navy   */
+  --navy-800:#123049;
+  --navy-700:#1B3E5B;
+  --emerald:#10B981;     /* Growth Emerald Green  */
+  --emerald-600:#059669;
+  --emerald-50:#ECFDF5;
+  --gold:#E5A93C;        /* Warm Savannah Gold    */
+  --gold-600:#C88F26;
+  --gold-50:#FCF6E9;
+  --bg:#F8FAFC;          /* Soft Slate Canvas     */
+  --surface:#FFFFFF;
+  --ink:#0F172A;         /* Deep Slate Charcoal   */
+  --ink-600:#475569;
+  --ink-400:#64748B;
+  --line:#E2E8F0;
+
+  --radius:16px;
+  --radius-sm:12px;
+  --radius-pill:999px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.05);
+  --shadow-md:0 6px 20px rgba(13,37,58,.08);
+  --shadow-lg:0 18px 45px rgba(13,37,58,.14);
+  --container:1160px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --dur:180ms; /* low-bandwidth friendly 150–200ms transitions */
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html:focus-within{scroll-padding-top:96px}
+body{
+  margin:0;
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{
+  font-family:'Plus Jakarta Sans','Inter',sans-serif;
+  color:var(--navy);
+  line-height:1.15;
+  letter-spacing:-.02em;
+  margin:0;
+}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+ul{margin:0;padding:0;list-style:none}
+button{font-family:inherit;cursor:pointer}
+
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:24px}
+.icon{width:24px;height:24px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* Accessibility: skip link + visible focus */
+.skip-link{
+  position:absolute;left:16px;top:-60px;z-index:200;
+  background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;
+  transition:top var(--dur) var(--ease);
+}
+.skip-link:focus{top:16px}
+:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+  border-radius:6px;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 26px;border-radius:var(--radius-pill);
+  font-weight:700;font-size:16px;border:2px solid transparent;
+  transition:transform var(--dur) var(--ease),background var(--dur) var(--ease),
+             box-shadow var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease);
+  cursor:pointer;line-height:1;
+}
+.btn .icon{width:19px;height:19px}
+.btn-primary{background:var(--gold);color:var(--navy);box-shadow:0 6px 16px rgba(229,169,60,.32)}
+.btn-primary:hover{background:var(--gold-600);transform:translateY(-2px);box-shadow:0 10px 24px rgba(229,169,60,.4)}
+.btn-secondary{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn-secondary:hover{background:var(--navy);color:#fff;transform:translateY(-2px)}
+.btn-emerald{background:var(--emerald);color:#fff;box-shadow:0 6px 16px rgba(16,185,129,.28)}
+.btn-emerald:hover{background:var(--emerald-600);transform:translateY(-2px)}
+/* on-navy variants */
+.on-navy .btn-secondary{color:#fff;border-color:rgba(255,255,255,.55)}
+.on-navy .btn-secondary:hover{background:#fff;color:var(--navy);border-color:#fff}
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(248,250,252,.82);
+  backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background var(--dur) var(--ease);
+}
+.header.scrolled{border-bottom-color:var(--line);box-shadow:0 4px 20px rgba(13,37,58,.05);background:rgba(248,250,252,.94)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:21px;color:var(--navy);letter-spacing:-.01em}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--navy),var(--navy-700));
+  display:grid;place-items:center;box-shadow:var(--shadow-sm);
+}
+.brand-mark svg{width:22px;height:22px;stroke:var(--gold);stroke-width:2}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{
+  padding:9px 15px;border-radius:10px;font-weight:500;font-size:15.5px;color:var(--ink-600);
+  transition:color var(--dur) var(--ease),background var(--dur) var(--ease);
+}
+.nav-links a:hover{color:var(--navy);background:rgba(13,37,58,.06)}
+.nav-links a.active{color:var(--navy);font-weight:600}
+.nav-links a.active::after{content:"";display:block;height:2px;border-radius:2px;background:var(--gold);margin:5px 14px -2px}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.nav-toggle{
+  display:none;width:44px;height:44px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--navy);align-items:center;justify-content:center;
+}
+.nav-mobile-cta{display:none} /* only shown inside the open mobile menu */
+
+/* ============================================================
+   SECTION SCAFFOLD
+   ============================================================ */
+section{padding:96px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Plus Jakarta Sans';font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--emerald-600);margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--emerald);border-radius:2px}
+.section-head{max-width:760px;margin-bottom:52px}
+.section-head h2{font-size:clamp(28px,4vw,44px)}
+.section-head .lead{margin-top:18px;font-size:19px;color:var(--ink-600)}
+
+/* Reveal-on-scroll */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 520px at 82% -8%,rgba(16,185,129,.16),transparent 60%),
+    radial-gradient(900px 500px at 5% 108%,rgba(229,169,60,.14),transparent 58%),
+    linear-gradient(180deg,#fff, var(--bg));
+  padding:78px 0 96px;
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center}
+.pill{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-pill);
+  padding:8px 16px 8px 12px;font-size:14px;font-weight:600;color:var(--navy);box-shadow:var(--shadow-sm);margin-bottom:26px;
+}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.hero h1{font-size:clamp(34px,5.2vw,60px);letter-spacing:-.03em}
+.hero h1 .accent{color:var(--emerald-600)}
+.hero .support{margin-top:24px;font-size:18.5px;color:var(--ink-600);max-width:560px}
+.hero .support + .support{margin-top:16px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.signature{
+  margin-top:34px;padding-top:26px;border-top:1px solid var(--line);
+  font-family:'Plus Jakarta Sans';font-weight:700;color:var(--navy);font-size:16.5px;
+  display:flex;flex-wrap:wrap;gap:8px 22px;
+}
+.signature span{display:inline-flex;align-items:center;gap:8px}
+.signature span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+/* Hero visual: the Human Capital Case card */
+.hero-visual{position:relative}
+.hcc-card{
+  background:linear-gradient(160deg,var(--navy),var(--navy-800));
+  color:#fff;border-radius:24px;padding:30px;box-shadow:var(--shadow-lg);
+  position:relative;overflow:hidden;
+}
+.hcc-card::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 100% 0,rgba(16,185,129,.25),transparent 60%);pointer-events:none}
+.hcc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;position:relative}
+.hcc-id{display:flex;align-items:center;gap:12px}
+.hcc-avatar{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--emerald),var(--emerald-600));display:grid;place-items:center;box-shadow:0 6px 16px rgba(16,185,129,.35)}
+.hcc-avatar svg{width:24px;height:24px;stroke:#fff}
+.hcc-id .name{font-family:'Plus Jakarta Sans';font-weight:700;font-size:16px}
+.hcc-id .sub{font-size:12.5px;color:rgba(255,255,255,.62)}
+.hcc-badge{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(229,169,60,.45);padding:5px 11px;border-radius:999px;background:rgba(229,169,60,.1)}
+.hcc-label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.5);margin:0 0 12px;font-weight:600}
+.hcc-rows{display:grid;gap:10px;position:relative}
+.hcc-row{
+  display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:13px;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);
+  transition:background var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+.hcc-row:hover{background:rgba(255,255,255,.1);transform:translateX(3px)}
+.hcc-row .ic{width:38px;height:38px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;background:rgba(16,185,129,.16);color:var(--emerald)}
+.hcc-row .ic svg{width:20px;height:20px}
+.hcc-row .txt{flex:1;min-width:0}
+.hcc-row .txt strong{display:block;font-family:'Plus Jakarta Sans';font-weight:600;font-size:14.5px}
+.hcc-row .txt span{font-size:12.5px;color:rgba(255,255,255,.6)}
+.hcc-check{width:22px;height:22px;border-radius:50%;background:var(--emerald);display:grid;place-items:center;flex:0 0 auto}
+.hcc-check svg{width:13px;height:13px;stroke:#fff;stroke-width:3}
+
+/* ============================================================
+   TRUST STRIP
+   ============================================================ */
+.trust{background:var(--navy);color:#fff;padding:34px 0}
+.trust-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px}
+.trust-item{display:flex;align-items:center;gap:14px}
+.trust-item .n{font-family:'Plus Jakarta Sans';font-weight:800;font-size:30px;color:var(--gold);line-height:1}
+.trust-item .l{font-size:14px;color:rgba(255,255,255,.72);max-width:180px}
+.trust-sep{width:1px;height:44px;background:rgba(255,255,255,.14)}
+
+/* ============================================================
+   CARDS (generic grid)
+   ============================================================ */
+.grid{display:grid;gap:22px}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.g-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;box-shadow:var(--shadow-sm);
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease);
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:#cdd8e6}
+.card-ic{
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;
+  background:var(--emerald-50);color:var(--emerald-600);
+}
+.card-ic.gold{background:var(--gold-50);color:var(--gold-600)}
+.card-ic.navy{background:rgba(13,37,58,.07);color:var(--navy)}
+.card h3{font-size:20px;margin-bottom:9px}
+.card p{color:var(--ink-600);font-size:15.5px}
+
+/* Section 2 problem list */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.problem-list{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.problem-list li{display:flex;gap:14px;background:var(--surface);padding:18px 20px;align-items:flex-start}
+.problem-list .ic{width:34px;height:34px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;background:rgba(229,169,60,.13);color:var(--gold-600)}
+.problem-list .ic svg{width:18px;height:18px}
+.problem-list strong{font-family:'Plus Jakarta Sans';color:var(--navy);font-weight:600;font-size:15.5px}
+.problem-list p{font-size:14.5px;color:var(--ink-600);margin-top:2px}
+.pull{
+  background:var(--navy);color:#fff;border-radius:var(--radius);padding:34px;box-shadow:var(--shadow-md);
+  position:relative;overflow:hidden;
+}
+.pull::before{content:"";position:absolute;inset:0;background:radial-gradient(360px 200px at 110% 0,rgba(16,185,129,.22),transparent 60%)}
+.pull p{position:relative;font-family:'Plus Jakarta Sans';font-size:22px;line-height:1.4;font-weight:600}
+.pull .em{color:var(--gold)}
+
+/* ============================================================
+   SOLUTION — component grid
+   ============================================================ */
+.solution{background:linear-gradient(180deg,var(--bg),#fff)}
+.comp-grid{grid-template-columns:repeat(3,1fr)}
+.comp{position:relative;overflow:hidden}
+.comp::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--emerald),var(--gold));transition:width var(--dur) var(--ease)}
+.comp:hover::after{width:100%}
+.comp .tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--emerald-600);margin-bottom:12px}
+
+/* ============================================================
+   JOURNEY — interactive stepper
+   ============================================================ */
+.journey{background:var(--navy);color:#fff}
+.journey .eyebrow{color:var(--gold)}
+.journey .eyebrow::before{background:var(--gold)}
+.journey h2{color:#fff}
+.journey .lead{color:rgba(255,255,255,.72)}
+.stepper{display:grid;grid-template-columns:340px 1fr;gap:40px;margin-top:44px}
+.step-nav{display:grid;gap:8px;position:relative}
+.step-btn{
+  display:flex;align-items:center;gap:15px;width:100%;text-align:left;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;padding:14px 16px;color:#fff;
+  transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+.step-btn:hover{background:rgba(255,255,255,.09);transform:translateX(3px)}
+.step-btn .num{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;
+  font-family:'Plus Jakarta Sans';font-weight:700;font-size:15px;
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);transition:all var(--dur) var(--ease);
+}
+.step-btn .st-title{font-family:'Plus Jakarta Sans';font-weight:600;font-size:15.5px}
+.step-btn[aria-selected="true"]{background:#fff;border-color:#fff}
+.step-btn[aria-selected="true"] .st-title{color:var(--navy)}
+.step-btn[aria-selected="true"] .num{background:var(--gold);color:var(--navy)}
+.step-panel{
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:38px;
+  display:flex;flex-direction:column;justify-content:center;min-height:320px;position:relative;overflow:hidden;
+}
+.step-panel::after{content:"";position:absolute;right:-40px;bottom:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.22),transparent 70%)}
+.step-panel .big-num{font-family:'Plus Jakarta Sans';font-weight:800;font-size:64px;color:var(--gold);line-height:1;margin-bottom:14px}
+.step-panel h3{color:#fff;font-size:28px;margin-bottom:14px}
+.step-panel p{color:rgba(255,255,255,.78);font-size:17px;max-width:460px;position:relative}
+.step-panel .p-ic{position:absolute;top:34px;right:34px;width:56px;height:56px;border-radius:16px;background:rgba(16,185,129,.16);color:var(--emerald);display:grid;place-items:center}
+.step-panel .p-ic svg{width:28px;height:28px}
+.step-progress{margin-top:22px;height:5px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+.step-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--gold));border-radius:99px;transition:width .4s var(--ease)}
+
+/* ============================================================
+   AI CORE
+   ============================================================ */
+.ai .g-2{gap:22px}
+.ai-cap{display:flex;gap:16px;align-items:flex-start;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.ai-cap:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.ai-cap .ic{width:46px;height:46px;flex:0 0 auto;border-radius:12px;background:var(--emerald-50);color:var(--emerald-600);display:grid;place-items:center}
+.ai-cap h3{font-size:17.5px;margin-bottom:4px}
+.ai-cap p{color:var(--ink-600);font-size:14.5px}
+.responsible{
+  margin-top:26px;display:flex;gap:20px;align-items:center;
+  background:linear-gradient(120deg,var(--gold-50),#fff);
+  border:1px solid var(--gold);border-left-width:5px;border-radius:var(--radius);padding:26px 30px;
+}
+.responsible .ic{width:56px;height:56px;flex:0 0 auto;border-radius:15px;background:var(--gold);color:var(--navy);display:grid;place-items:center}
+.responsible .ic svg{width:28px;height:28px;stroke-width:2}
+.responsible h3{font-size:19px;margin-bottom:5px}
+.responsible p{color:var(--ink-600);font-size:15.5px}
+
+/* ============================================================
+   CHANNELS — pill toggles
+   ============================================================ */
+.channels{background:linear-gradient(180deg,#fff,var(--bg))}
+.channel-pills{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.chan-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--surface);border:2px solid var(--line);border-radius:var(--radius-pill);
+  padding:12px 20px 12px 16px;font-weight:600;font-size:15.5px;color:var(--ink-600);
+  transition:all var(--dur) var(--ease);
+}
+.chan-pill .ic{width:20px;height:20px;color:var(--ink-400);transition:color var(--dur) var(--ease)}
+.chan-pill:hover{border-color:#cdd8e6;color:var(--navy)}
+.chan-pill[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chan-pill[aria-pressed="true"] .ic{color:var(--gold)}
+.channel-detail{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px;box-shadow:var(--shadow-sm);display:flex;gap:22px;align-items:flex-start;min-height:150px;
+}
+.channel-detail .big-ic{width:64px;height:64px;flex:0 0 auto;border-radius:17px;background:var(--emerald-50);color:var(--emerald-600);display:grid;place-items:center}
+.channel-detail .big-ic svg{width:32px;height:32px}
+.channel-detail h3{font-size:22px;margin-bottom:8px}
+.channel-detail p{color:var(--ink-600);font-size:16px;max-width:600px}
+
+/* ============================================================
+   PILOT
+   ============================================================ */
+.pilot-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.pilot-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:left;box-shadow:var(--shadow-sm);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.stat .n{font-family:'Plus Jakarta Sans';font-weight:800;font-size:40px;color:var(--navy);line-height:1}
+.stat .n .u{color:var(--emerald-600);font-size:26px}
+.stat .l{color:var(--ink-600);font-size:14.5px;margin-top:6px}
+.check-list{display:grid;gap:12px;margin-top:26px}
+.check-list li{display:flex;gap:12px;align-items:center;font-size:16px;color:var(--ink)}
+.check-list .ck{width:26px;height:26px;flex:0 0 auto;border-radius:8px;background:var(--emerald-50);color:var(--emerald-600);display:grid;place-items:center}
+.check-list .ck svg{width:15px;height:15px;stroke-width:2.6}
+
+/* ============================================================
+   ECOSYSTEM MATRIX
+   ============================================================ */
+.eco-grid{grid-template-columns:repeat(3,1fr)}
+.eco{
+  display:flex;flex-direction:column;gap:14px;padding:26px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease);
+}
+.eco:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--emerald)}
+.eco .ic{width:50px;height:50px;border-radius:13px;background:rgba(13,37,58,.06);color:var(--navy);display:grid;place-items:center}
+.eco h3{font-size:18px}
+.eco p{color:var(--ink-600);font-size:14.5px}
+
+/* ============================================================
+   VISION + FOUNDER
+   ============================================================ */
+.vision{
+  background:
+    radial-gradient(700px 340px at 100% 0,rgba(16,185,129,.16),transparent 60%),
+    linear-gradient(160deg,var(--navy),var(--navy-800));
+  color:#fff;text-align:center;
+}
+.vision .container{max-width:900px}
+.vision .eyebrow{color:var(--gold);justify-content:center}
+.vision .eyebrow::before{background:var(--gold)}
+.vision-quote{font-family:'Plus Jakarta Sans';font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1.25;color:#fff;letter-spacing:-.02em}
+.vision-quote .em{color:var(--gold)}
+.vision p.body{margin:26px auto 0;font-size:19px;color:rgba(255,255,255,.78);max-width:640px}
+.vision-statement{
+  margin-top:38px;display:inline-block;padding:20px 32px;border-radius:var(--radius);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  font-family:'Plus Jakarta Sans';font-weight:600;font-size:18px;color:var(--gold);
+}
+.founder{
+  margin-top:52px;display:flex;gap:26px;align-items:center;text-align:left;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:30px;
+  max-width:720px;margin-inline:auto;
+}
+.founder-avatar{
+  width:84px;height:84px;flex:0 0 auto;border-radius:20px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-600));
+  display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:800;font-size:30px;color:var(--navy);
+  box-shadow:0 10px 24px rgba(229,169,60,.3);
+}
+.founder .f-name{font-family:'Plus Jakarta Sans';font-weight:700;font-size:21px;color:#fff}
+.founder .f-role{color:var(--gold);font-size:14.5px;font-weight:600;margin-top:2px}
+.founder .f-quote{margin-top:12px;color:rgba(255,255,255,.8);font-size:15.5px;font-style:italic}
+
+/* ============================================================
+   CONTACT CTA
+   ============================================================ */
+.contact{background:var(--bg)}
+.contact-card{
+  background:linear-gradient(135deg,var(--navy),var(--navy-800));
+  border-radius:28px;padding:64px 56px;color:#fff;text-align:center;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.contact-card::before{content:"";position:absolute;top:-80px;left:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(229,169,60,.22),transparent 70%)}
+.contact-card::after{content:"";position:absolute;bottom:-100px;right:-40px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.22),transparent 70%)}
+.contact-card > *{position:relative}
+.contact-card h2{color:#fff;font-size:clamp(28px,4vw,42px)}
+.contact-card p{margin:20px auto 0;color:rgba(255,255,255,.8);font-size:18px;max-width:640px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
+.contact-meta{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:center;margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,.14)}
+.contact-meta a,.contact-meta span{display:inline-flex;align-items:center;gap:10px;color:rgba(255,255,255,.85);font-size:15.5px;font-weight:500}
+.contact-meta .ic{color:var(--gold)}
+.contact-meta a{transition:color var(--dur) var(--ease)}
+.contact-meta a:hover{color:#fff}
+
+/* Contact: two-column layout with real form */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;text-align:left;margin-top:8px}
+.contact-intro h2{text-align:left}
+.contact-intro p{margin:20px 0 0;text-align:left}
+.contact-intro .contact-meta{justify-content:flex-start}
+.contact-form{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:30px}
+.contact-form .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.field label{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.82);font-family:'Plus Jakarta Sans'}
+.field label .req{color:var(--gold)}
+.field input,.field select,.field textarea{
+  width:100%;font-family:inherit;font-size:15px;color:#fff;
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);
+  border-radius:11px;padding:12px 14px;transition:border-color var(--dur) var(--ease),background var(--dur) var(--ease);
+}
+.field textarea{resize:vertical;min-height:96px}
+.field select{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23E5A93C' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.field select option{color:#0F172A}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.4)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.1)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#F87171}
+.field .err{font-size:12.5px;color:#FCA5A5;display:none}
+.field.invalid .err{display:block}
+.contact-form .btn{width:100%;justify-content:center;margin-top:4px}
+.form-note{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.5);text-align:center}
+.form-note a{color:var(--gold);text-decoration:underline}
+.form-status{border-radius:12px;padding:14px 16px;font-size:14.5px;font-weight:500;margin-bottom:16px;display:none}
+.form-status.show{display:block}
+.form-status.ok{background:rgba(16,185,129,.15);border:1px solid var(--emerald);color:#A7F3D0}
+.form-status.bad{background:rgba(248,113,113,.14);border:1px solid #F87171;color:#FCA5A5}
+.contact-form.sent .fgrid,.contact-form.sent .field,.contact-form.sent .btn,.contact-form.sent .form-note{display:none}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{background:var(--navy);color:#fff;padding:60px 0 34px}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.12)}
+.footer .brand{color:#fff}
+.footer-tag{margin-top:16px;color:rgba(255,255,255,.66);font-size:15px;max-width:320px}
+.footer-values{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.footer-values span{font-size:12.5px;font-weight:600;color:var(--gold);border:1px solid rgba(229,169,60,.4);padding:5px 12px;border-radius:999px;background:rgba(229,169,60,.08)}
+.footer h4{color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;font-family:'Plus Jakarta Sans'}
+.footer-col a,.footer-col p{display:block;color:rgba(255,255,255,.68);font-size:15px;padding:6px 0;transition:color var(--dur) var(--ease)}
+.footer-col a:hover{color:var(--gold)}
+.footer-sig{text-align:center;padding-top:28px;font-family:'Plus Jakarta Sans';font-weight:600;color:rgba(255,255,255,.85);font-size:15px}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:22px;color:rgba(255,255,255,.5);font-size:13.5px}
+
+/* ============================================================
+   RESPONSIVE  — 1024 / 768 / 375 / 320
+   ============================================================ */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-visual{max-width:460px}
+  .g-3,.comp-grid,.eco-grid{grid-template-columns:repeat(2,1fr)}
+  .stepper{grid-template-columns:1fr}
+  .split,.pilot-grid{grid-template-columns:1fr;gap:36px}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  section{padding:68px 0}
+  .nav-links,.nav-cta .btn{display:none}
+  .nav-toggle{display:inline-flex}
+  .header.menu-open .nav-links{
+    display:flex;flex-direction:column;align-items:stretch;gap:4px;
+    position:absolute;left:0;right:0;top:74px;padding:16px 24px 22px;
+    background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow-md);
+  }
+  .header.menu-open .nav-links a{padding:13px 15px}
+  /* Prominent partner CTA at the foot of the mobile menu */
+  .header.menu-open .nav-links .nav-mobile-cta{
+    display:inline-flex;justify-content:center;margin-top:10px;padding:14px 20px;
+  }
+  .g-3,.g-2,.comp-grid,.eco-grid,.pilot-stats{grid-template-columns:1fr}
+  .ai .g-2{grid-template-columns:1fr}
+  .responsible{flex-direction:column;text-align:center;align-items:center}
+  .founder{flex-direction:column;text-align:center}
+  .trust-sep{display:none}
+  .trust-inner{justify-content:center;text-align:center;gap:22px 34px}
+  .footer-top{grid-template-columns:1fr}
+  .contact-card{padding:48px 26px}
+  .contact-grid{grid-template-columns:1fr;gap:32px}
+  .step-panel .p-ic{display:none}
+}
+@media (max-width:375px){
+  body{font-size:16px}
+  .container{padding-inline:18px}
+  .hero h1{font-size:31px}
+  .hero-actions .btn,.contact-actions .btn{width:100%;justify-content:center}
+  .hero-actions,.contact-actions{flex-direction:column}
+  .pilot-stats{grid-template-columns:1fr 1fr}
+  .stat .n{font-size:32px}
+  .contact-form .fgrid{grid-template-columns:1fr}
+}
+@media (max-width:320px){
+  .container{padding-inline:14px}
+  .hcc-card,.card,.channel-detail{padding:20px}
+  .pilot-stats{grid-template-columns:1fr}
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="on-navy-false">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============================ HEADER ============================ -->
+<header class="header" id="header">
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="SIMBA home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
+      </span>
+      SIMBA
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#challenge">The Challenge</a>
+      <a href="#solution">The Solution</a>
+      <a href="#journey">How It Works</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn btn-primary nav-mobile-cta">Partner With SIMBA</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-secondary">Become a Partner</a>
+      <a href="#contact" class="btn btn-primary">Partner With SIMBA
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="pill"><span class="dot" aria-hidden="true"></span>AI-Native Human Capital Operating System</span>
+      <h1>Building Africa's <span class="accent">AI-Native</span> Human Capital Operating System</h1>
+      <p class="support">SIMBA is an AI-native Human Capital Operating System that connects identity, skills, learning, productive finance and employment through one intelligent, person-centred infrastructure.</p>
+      <p class="support">Designed for Africa and built for global relevance, SIMBA helps individuals transform potential into opportunity while enabling institutions to make more informed, connected and inclusive decisions.</p>
+      <div class="hero-actions">
+        <a href="#solution" class="btn btn-primary">Explore the Vision
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-secondary">Become a Partner</a>
+      </div>
+      <div class="signature">
+        <span>One Trusted Identity</span>
+        <span>One Human Capital Case</span>
+        <span>One Intelligent Journey</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="hcc-card">
+        <div class="hcc-top">
+          <div class="hcc-id">
+            <span class="hcc-avatar" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            <div>
+              <div class="name">Human Capital Case</div>
+              <div class="sub">Living human capital record</div>
+            </div>
+          </div>
+          <span class="hcc-badge">Verified</span>
+        </div>
+        <p class="hcc-label">One trusted view</p>
+        <div class="hcc-rows">
+          <div class="hcc-row">
+            <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></span>
+            <div class="txt"><strong>SIMBAPASS Identity</strong><span>Trusted digital identity</span></div>
+            <span class="hcc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+          </div>
+          <div class="hcc-row">
+            <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+            <div class="txt"><strong>Verified Skills</strong><span>Recognition &amp; verification</span></div>
+            <span class="hcc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+          </div>
+          <div class="hcc-row">
+            <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div class="txt"><strong>Skills Finance</strong><span>Responsible AI-assisted financing</span></div>
+            <span class="hcc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+          </div>
+          <div class="hcc-row">
+            <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5M17 3l3 4-3 4M7 21l-3-4 3-4"/></svg></span>
+            <div class="txt"><strong>Employment &amp; Mobility</strong><span>Continuous connection to opportunity</span></div>
+            <span class="hcc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TRUST STRIP ============================ -->
+<div class="trust">
+  <div class="container trust-inner">
+    <div class="trust-item"><span class="n">1</span><span class="l">Trusted identity across the entire journey</span></div>
+    <span class="trust-sep" aria-hidden="true"></span>
+    <div class="trust-item"><span class="n">6</span><span class="l">Core platform components, one infrastructure</span></div>
+    <span class="trust-sep" aria-hidden="true"></span>
+    <div class="trust-item"><span class="n">6+</span><span class="l">Access channels, from web to USSD</span></div>
+    <span class="trust-sep" aria-hidden="true"></span>
+    <div class="trust-item"><span class="n">54</span><span class="l">Nations of relevance across Africa</span></div>
+  </div>
+</div>
+
+<!-- ============================ SECTION 2 — CHALLENGE ============================ -->
+<section id="challenge">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Challenge</span>
+      <h2>Africa's Greatest Untapped Resource Is Human Potential</h2>
+      <p class="lead">Across Africa, millions of people possess valuable skills, experience and ambition, yet remain disconnected from education, productive finance and meaningful employment.</p>
+    </div>
+
+    <div class="split">
+      <ul class="problem-list reveal">
+        <li>
+          <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <div><strong>Individuals</strong><p>Struggle to demonstrate their capabilities.</p></div>
+        </li>
+        <li>
+          <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <div><strong>Education providers</strong><p>Work with fragmented learner records.</p></div>
+        </li>
+        <li>
+          <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+          <div><strong>Employers</strong><p>Face persistent skills mismatches.</p></div>
+        </li>
+        <li>
+          <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M3 10l9-6 9 6M9 21v-5h6v5"/></svg></span>
+          <div><strong>Financial institutions</strong><p>Lack trusted human capital data for responsible skills finance.</p></div>
+        </li>
+        <li>
+          <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+          <div><strong>Governments</strong><p>Invest billions in education and workforce development without integrated visibility across the complete human capital journey.</p></div>
+        </li>
+      </ul>
+
+      <div>
+        <div class="pull reveal">
+          <p>The challenge is not a lack of talent.<br><span class="em">The challenge is the absence of intelligent infrastructure that connects people with opportunity.</span></p>
+        </div>
+        <div class="grid" style="margin-top:22px;gap:16px">
+          <div class="card reveal">
+            <div class="card-ic gold" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M17.94 17.94A10 10 0 0 1 12 20C7 20 2.7 16.9 1 12a18 18 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c5 0 9.3 3.1 11 8a18 18 0 0 1-2.16 3.19M1 1l22 22M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></div>
+            <h3>Invisible Skills</h3>
+            <p>Valuable experience and prior learning often remain undocumented and difficult to recognise.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-ic gold" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/><circle cx="12" cy="12" r="2.2"/></svg></div>
+            <h3>Fragmented Systems</h3>
+            <p>Education, finance and employment operate independently instead of around the individual.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-ic gold" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Limited Productive Finance</h3>
+            <p>Capable people are unable to access financing that could unlock better skills and employment outcomes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SECTION 3 — SOLUTION ============================ -->
+<section class="solution" id="solution">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Solution</span>
+      <h2>Introducing SIMBA</h2>
+      <p class="lead">An AI-native Human Capital Operating System designed to orchestrate every stage of an individual's lifelong development. Rather than replacing existing institutions, SIMBA connects them through a shared, intelligent infrastructure centred on the individual.</p>
+    </div>
+
+    <div class="pull reveal" style="margin-bottom:44px">
+      <p>At the heart of the platform is the <span class="em">Human Capital Case</span> — a living, continuously evolving record that brings together identity, aspirations, capabilities, verified skills, learning progress, financing and employment outcomes into one trusted view.</p>
+    </div>
+
+    <div class="grid comp-grid">
+      <div class="card comp reveal">
+        <span class="tag">Identity</span>
+        <div class="card-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h4M5.5 16.5a3 3 0 0 1 7 0"/></svg></div>
+        <h3>SIMBAPASS</h3>
+        <p>Trusted digital identity.</p>
+      </div>
+      <div class="card comp reveal">
+        <span class="tag">Record</span>
+        <div class="card-ic navy" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4v16a2 2 0 0 0 2 2h14"/><path d="M8 15l3-3 2 2 4-5"/></svg></div>
+        <h3>Human Capital Case</h3>
+        <p>Living human capital record.</p>
+      </div>
+      <div class="card comp reveal">
+        <span class="tag">Guidance</span>
+        <div class="card-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6M9 14h.01M15 14h.01"/></svg></div>
+        <h3>AI Talent Twin</h3>
+        <p>Intelligent digital companion.</p>
+      </div>
+      <div class="card comp reveal">
+        <span class="tag">Finance</span>
+        <div class="card-ic gold" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 .9-3 2.2 1.3 1.9 3 2.3 3 1 3 2.3-1.3 2.2-3 2.2-3-1.1-3-2.5"/></svg></div>
+        <h3>Skills Finance</h3>
+        <p>Responsible AI-assisted financing.</p>
+      </div>
+      <div class="card comp reveal">
+        <span class="tag">Trust</span>
+        <div class="card-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Recognition &amp; Verification</h3>
+        <p>AI-assisted recognition and trusted credential verification.</p>
+      </div>
+      <div class="card comp reveal">
+        <span class="tag">Opportunity</span>
+        <div class="card-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5M17 3l3 4-3 4M7 21l-3-4 3-4"/></svg></div>
+        <h3>Employment &amp; Mobility</h3>
+        <p>Continuous connection to opportunity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SECTION 4 — JOURNEY ============================ -->
+<section class="journey" id="journey">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2>One Journey. Lifelong Opportunity.</h2>
+      <p class="lead">A single, person-centred pathway that grows with every individual — from first registration to lifelong connection with opportunity.</p>
+    </div>
+
+    <div class="stepper">
+      <div class="step-nav" role="tablist" aria-label="The 7-step lifelong journey" id="stepNav">
+        <!-- buttons injected by JS -->
+      </div>
+      <div class="step-panel" id="stepPanel" role="tabpanel" aria-live="polite">
+        <!-- content injected by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SECTION 5 — AI CORE ============================ -->
+<section class="ai" id="ai">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Intelligence</span>
+      <h2>AI at the Core of Every Human Capital Journey</h2>
+      <p class="lead">Artificial Intelligence is embedded throughout SIMBA to support better, faster and more inclusive decisions.</p>
+    </div>
+
+    <div class="grid g-2">
+      <div class="ai-cap reveal">
+        <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <div><h3>AI Skills Recognition</h3><p>Surfaces and validates existing capabilities and prior learning, making invisible skills visible.</p></div>
+      </div>
+      <div class="ai-cap reveal">
+        <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
+        <div><h3>Personalised Guidance</h3><p>Recommends the best learning and career pathway for each individual's aspirations and context.</p></div>
+      </div>
+      <div class="ai-cap reveal">
+        <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></span>
+        <div><h3>Skills Finance Intelligence</h3><p>Assesses human capital data to enable responsible, evidence-based skills financing.</p></div>
+      </div>
+      <div class="ai-cap reveal">
+        <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M2 20h20M6 20V10M12 20V4M18 20v-7"/></svg></span>
+        <div><h3>Labour Market Intelligence</h3><p>Connects real-time market demand with skills supply for smarter workforce decisions.</p></div>
+      </div>
+    </div>
+
+    <div class="responsible reveal">
+      <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 6.5-7 8-4-1.5-7-4-7-8V7z"/><path d="M12 8v4M12 15h.01"/></svg></span>
+      <div>
+        <h3>Responsible AI</h3>
+        <p>Every significant decision remains transparent, explainable and subject to appropriate human oversight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SECTION 6 — CHANNELS ============================ -->
+<section class="channels" id="channels">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Accessibility</span>
+      <h2>Built for Every African</h2>
+      <p class="lead">SIMBA is designed for Africa's diverse digital environments — meeting people wherever they are, on whatever device they have.</p>
+    </div>
+
+    <div class="channel-pills" role="tablist" aria-label="Supported channels" id="chanPills"></div>
+    <div class="channel-detail" id="chanDetail" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============================ SECTION 7 — PILOT ============================ -->
+<section id="pilot">
+  <div class="container">
+    <div class="pilot-grid">
+      <div>
+        <div class="section-head reveal" style="margin-bottom:26px">
+          <span class="eyebrow">Proof of Concept</span>
+          <h2>Starting in Zimbabwe. Designed for Africa.</h2>
+          <p class="lead">SIMBA's first implementation is being developed in Zimbabwe to validate a new approach to Human Capital Digital Public Infrastructure.</p>
+        </div>
+        <ul class="check-list reveal">
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Education, Personal Development and RPL pathways</li>
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>AI-assisted Skills Finance</li>
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Human Capital Case</li>
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Employment outcome tracking</li>
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Institutional partnerships</li>
+        </ul>
+      </div>
+      <div class="pilot-stats reveal">
+        <div class="stat"><div class="n">1,000</div><div class="l">Participants in the pilot cohort</div></div>
+        <div class="stat"><div class="n">10</div><div class="l">Provinces across Zimbabwe</div></div>
+        <div class="stat"><div class="n">3</div><div class="l">Pathways: Education, Development &amp; RPL</div></div>
+        <div class="stat"><div class="n">AI<span class="u">+</span></div><div class="l">Assisted Skills Finance built in</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SECTION 8 — ECOSYSTEM ============================ -->
+<section id="ecosystem" style="background:linear-gradient(180deg,#fff,var(--bg))">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Ecosystem</span>
+      <h2>One Platform. Shared Value for the Entire Ecosystem.</h2>
+      <p class="lead">SIMBA creates connected, compounding value for every stakeholder in the human capital journey.</p>
+    </div>
+
+    <div class="grid eco-grid">
+      <div class="eco reveal">
+        <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/></svg></span>
+        <h3>Individuals</h3>
+        <p>Transform potential into visible, verifiable opportunity across a lifelong journey.</p>
+      </div>
+      <div class="eco reveal">
+        <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+        <h3>Education Institutions</h3>
+        <p>Work from connected learner records instead of fragmented, siloed data.</p>
+      </div>
+      <div class="eco reveal">
+        <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+        <h3>Employers</h3>
+        <p>Resolve skills mismatches with verified, market-ready talent.</p>
+      </div>
+      <div class="eco reveal">
+        <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M3 10l9-6 9 6M9 21v-5h6v5"/></svg></span>
+        <h3>Financial Institutions</h3>
+        <p>Access trusted human capital data for responsible, evidence-based skills finance.</p>
+      </div>
+      <div class="eco reveal">
+        <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+        <h3>Governments</h3>
+        <p>Gain integrated visibility across the complete human capital journey.</p>
+      </div>
+      <div class="eco reveal">
+        <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21C7 17 3 13.5 3 9a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 19 9c0 4.5-4 8-7 12z"/></svg></span>
+        <h3>Development Partners</h3>
+        <p>Measure and scale inclusive impact with connected, real-world outcome data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SECTION 9 — VISION + FOUNDER ============================ -->
+<section class="vision" id="vision">
+  <div class="container">
+    <span class="eyebrow">Our Vision</span>
+    <p class="vision-quote">Africa's greatest resource is not beneath its soil.<br><span class="em">It is within its people.</span></p>
+    <p class="body">SIMBA exists to make human potential visible, verifiable, financeable and connected to opportunity.</p>
+    <div class="vision-statement">Building Africa's trusted infrastructure for lifelong human capital development.</div>
+
+    <div class="founder reveal">
+      <div class="founder-avatar" aria-hidden="true">MA</div>
+      <div>
+        <div class="f-name">Moses Arogo</div>
+        <div class="f-role">Founder &amp; Chief Executive Officer</div>
+        <p class="f-quote">"SIMBA was founded with a simple conviction: human potential should never be limited by fragmented systems."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SECTION 10 — CONTACT ============================ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-card reveal">
+      <div class="contact-grid">
+        <div class="contact-intro">
+          <h2>Let's Build the Future of Human Capital Together</h2>
+          <p>SIMBA welcomes collaboration with governments, education institutions, employers, financial institutions, development partners, investors and technology organisations.</p>
+          <div class="contact-meta">
+            <a href="mailto:hello@simba.africa">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              hello@simba.africa
+            </a>
+            <span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              Harare, Zimbabwe
+            </span>
+          </div>
+        </div>
+
+        <!-- To activate live delivery: create a free endpoint (e.g. formspree.io or web3forms.com)
+             and paste it into FORM_ENDPOINT in the script below. Until then the form falls back
+             to opening the visitor's email client with all details pre-filled. -->
+        <form class="contact-form" id="partnerForm" novalidate>
+          <div class="form-status" id="formStatus" role="alert"></div>
+          <div class="fgrid">
+            <div class="field">
+              <label for="pf-name">Full name <span class="req">*</span></label>
+              <input type="text" id="pf-name" name="name" autocomplete="name" required placeholder="Jane Moyo" />
+              <span class="err">Please enter your name.</span>
+            </div>
+            <div class="field">
+              <label for="pf-org">Organization <span class="req">*</span></label>
+              <input type="text" id="pf-org" name="organization" autocomplete="organization" required placeholder="Ministry / Company" />
+              <span class="err">Please enter your organization.</span>
+            </div>
+          </div>
+          <div class="fgrid">
+            <div class="field">
+              <label for="pf-email">Email <span class="req">*</span></label>
+              <input type="email" id="pf-email" name="email" autocomplete="email" required placeholder="jane@org.africa" />
+              <span class="err">Please enter a valid email.</span>
+            </div>
+            <div class="field">
+              <label for="pf-type">You represent <span class="req">*</span></label>
+              <select id="pf-type" name="stakeholder" required>
+                <option value="" disabled selected>Select one…</option>
+                <option>Government</option>
+                <option>Education Institution</option>
+                <option>Employer</option>
+                <option>Financial Institution</option>
+                <option>Development Partner</option>
+                <option>Investor</option>
+                <option>Technology Organisation</option>
+                <option>Other</option>
+              </select>
+              <span class="err">Please choose one.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pf-msg">How would you like to collaborate? <span class="req">*</span></label>
+            <textarea id="pf-msg" name="message" required placeholder="Tell us a little about your interest in SIMBA…"></textarea>
+            <span class="err">Please add a short message.</span>
+          </div>
+          <button type="submit" class="btn btn-primary" id="pf-submit">Partner With SIMBA
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form-note">Prefer email? Write to <a href="mailto:hello@simba.africa">hello@simba.africa</a>.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="#home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg></span>
+          SIMBA
+        </a>
+        <p class="footer-tag">Building Africa's AI-Native Human Capital Operating System.</p>
+        <div class="footer-values">
+          <span>Skills</span><span>Intelligence</span><span>Mobility</span><span>Belonging</span><span>Acceleration</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#challenge">The Challenge</a>
+        <a href="#solution">The Solution</a>
+        <a href="#journey">How It Works</a>
+        <a href="#ai">AI Core</a>
+        <a href="#channels">Channels</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#pilot">Zimbabwe Pilot</a>
+        <a href="#vision">Our Vision</a>
+        <a href="mailto:hello@simba.africa">hello@simba.africa</a>
+        <p>Harare, Zimbabwe</p>
+      </div>
+    </div>
+    <p class="footer-sig">One Trusted Identity. One Human Capital Case. One Intelligent Journey.</p>
+    <div class="footer-bottom">
+      <span>© 2026 SIMBA. All rights reserved.</span>
+      <span>Designed in Africa. Built for the World.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Sticky header shadow ---- */
+  var header = document.getElementById('header');
+  var onScroll = function(){ header.classList.toggle('scrolled', window.scrollY > 8); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---- Mobile menu ---- */
+  var toggle = document.getElementById('navToggle');
+  toggle.addEventListener('click', function(){
+    var open = header.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.getElementById('navLinks').addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ header.classList.remove('menu-open'); toggle.setAttribute('aria-expanded','false'); }
+  });
+
+  /* ---- Reveal on scroll ---- */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---- Icons reused in JS ---- */
+  var IC = {
+    reg:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+    aspire:'<path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M12 8v4l2 2"/>',
+    recognise:'<path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    pathway:'<path d="M6 3v12M6 15a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/>',
+    finance:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 .9-3 2.2 1.3 1.9 3 2.3 3 1 3 2.3-1.3 2.2-3 2.2-3-1.1-3-2.5"/>',
+    learn:'<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    connect:'<path d="M20 7h-9M14 17H5M17 3l3 4-3 4M7 21l-3-4 3-4"/>'
+  };
+  function svg(p){ return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'; }
+
+  /* ---- Journey stepper ---- */
+  var steps = [
+    {t:'Register',            d:'Create a trusted SIMBAPASS digital identity — the single, secure foundation for the entire lifelong journey.', ic:IC.reg},
+    {t:'Declare Your Aspiration', d:'State where you want to go. SIMBA centres your goals, aspirations and ambitions from the very first step.', ic:IC.aspire},
+    {t:'Recognise Existing Skills', d:'AI-assisted recognition surfaces valuable experience and prior learning, making invisible skills visible and verifiable.', ic:IC.recognise},
+    {t:'Discover Your Best Pathway', d:'Personalised guidance recommends the learning and career pathway best matched to your aspirations and context.', ic:IC.pathway},
+    {t:'Access Skills Finance',   d:'Responsible, AI-assisted financing unlocks the learning and opportunities that were previously out of reach.', ic:IC.finance},
+    {t:'Learn and Grow',          d:'Progress is continuously captured in your Human Capital Case as you build new, verified capabilities.', ic:IC.learn},
+    {t:'Connect to Opportunity',  d:'Move seamlessly into employment and mobility — continuously connected to real opportunity for life.', ic:IC.connect}
+  ];
+  var nav = document.getElementById('stepNav');
+  var panel = document.getElementById('stepPanel');
+  steps.forEach(function(s,i){
+    var b = document.createElement('button');
+    b.className='step-btn'; b.setAttribute('role','tab');
+    b.setAttribute('aria-selected', i===0?'true':'false');
+    b.id='step-tab-'+i;
+    b.innerHTML='<span class="num">'+(i+1)+'</span><span class="st-title">'+s.t+'</span>';
+    b.addEventListener('click', function(){ select(i); });
+    b.addEventListener('keydown', function(e){
+      var n=null;
+      if(e.key==='ArrowDown'||e.key==='ArrowRight') n=(i+1)%steps.length;
+      if(e.key==='ArrowUp'||e.key==='ArrowLeft') n=(i-1+steps.length)%steps.length;
+      if(n!==null){ e.preventDefault(); select(n); nav.children[n].focus(); }
+    });
+    nav.appendChild(b);
+  });
+  function select(i){
+    Array.prototype.forEach.call(nav.children, function(c,idx){ c.setAttribute('aria-selected', idx===i?'true':'false'); });
+    var s=steps[i], pct=Math.round((i+1)/steps.length*100);
+    panel.innerHTML =
+      '<span class="p-ic" aria-hidden="true">'+svg(s.ic)+'</span>'+
+      '<div class="big-num">0'+(i+1)+'</div>'+
+      '<h3>'+s.t+'</h3>'+
+      '<p>'+s.d+'</p>'+
+      '<div class="step-progress" aria-hidden="true"><i style="width:'+pct+'%"></i></div>';
+  }
+  select(0);
+
+  /* ---- Channel pills ---- */
+  var CH = {
+    web:'<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 9h20M8 22h8M12 18v4"/>',
+    mobile:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
+    whatsapp:'<path d="M4 20l1.6-4.2A8 8 0 1 1 9 19.2z"/><path d="M9 9c.5 3 3 5.5 6 6M9 9c0-.8-.4-1.5-1-1.5M15 15c.8 0 1.5-.4 1.5-1"/>',
+    ussd:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/>',
+    portal:'<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/><path d="M9 11h.01M15 11h.01"/>',
+    assisted:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 11a3 3 0 0 0 0-6M21 20a6 6 0 0 0-5-5.9"/>'
+  };
+  var channels = [
+    {k:'web',      t:'Web',       d:'A full-featured web experience for individuals and institutions with reliable broadband access.'},
+    {k:'mobile',   t:'Mobile',    d:'A mobile-first application optimised for smartphones and low-bandwidth mobile networks across the continent.'},
+    {k:'whatsapp', t:'WhatsApp',  d:'Familiar, conversational access to SIMBA services through the messaging app millions already use daily.'},
+    {k:'ussd',     t:'USSD',      d:'No smartphone or data required — core services reachable from any basic feature phone via simple USSD menus.'},
+    {k:'portal',   t:'Institutional Portals', d:'Dedicated portals for education providers, employers, financiers and governments to connect and act on trusted data.'},
+    {k:'assisted', t:'Assisted Community Access', d:'Human-supported access points that bring SIMBA to communities where independent digital access is limited.'}
+  ];
+  var pills = document.getElementById('chanPills');
+  var detail = document.getElementById('chanDetail');
+  channels.forEach(function(c,i){
+    var b=document.createElement('button');
+    b.className='chan-pill'; b.setAttribute('role','tab');
+    b.setAttribute('aria-pressed', i===0?'true':'false');
+    b.innerHTML='<span class="ic" aria-hidden="true">'+svg(CH[c.k])+'</span>'+c.t;
+    b.addEventListener('click', function(){ chan(i); });
+    pills.appendChild(b);
+  });
+  function chan(i){
+    Array.prototype.forEach.call(pills.children, function(p,idx){ p.setAttribute('aria-pressed', idx===i?'true':'false'); });
+    var c=channels[i];
+    detail.innerHTML =
+      '<span class="big-ic" aria-hidden="true">'+svg(CH[c.k])+'</span>'+
+      '<div><h3>'+c.t+'</h3><p>'+c.d+'</p></div>';
+  }
+  chan(0);
+
+  /* ---- Scroll-spy: highlight the nav link for the section in view ---- */
+  var spyLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]:not(.nav-mobile-cta)'));
+  var sections = spyLinks
+    .map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); })
+    .filter(Boolean);
+  function setActive(id){
+    spyLinks.forEach(function(a){
+      var on = a.getAttribute('href') === '#'+id;
+      a.classList.toggle('active', on);
+      if(on){ a.setAttribute('aria-current','true'); } else { a.removeAttribute('aria-current'); }
+    });
+  }
+  if('IntersectionObserver' in window && sections.length){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ setActive(en.target.id); } });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ spy.observe(s); });
+  }
+
+  /* ---- Partnership form ---- */
+  // Paste a Formspree/Web3Forms endpoint here to deliver submissions to your inbox.
+  var FORM_ENDPOINT = ""; // e.g. "https://formspree.io/f/xxxxxxx"
+  var form = document.getElementById('partnerForm');
+  var statusEl = document.getElementById('formStatus');
+  var submitBtn = document.getElementById('pf-submit');
+
+  function showStatus(kind, msg){
+    statusEl.className = 'form-status show ' + kind;
+    statusEl.textContent = msg;
+  }
+  function fieldOf(el){ return el.closest('.field'); }
+  function validField(el){
+    var ok = el.checkValidity();
+    fieldOf(el).classList.toggle('invalid', !ok);
+    return ok;
+  }
+  // Clear the invalid state as the user corrects a field
+  Array.prototype.forEach.call(form.querySelectorAll('input,select,textarea'), function(el){
+    el.addEventListener('input', function(){ if(fieldOf(el).classList.contains('invalid')) validField(el); });
+    el.addEventListener('blur', function(){ if(el.value) validField(el); });
+  });
+
+  function mailtoFallback(data){
+    var body =
+      'Name: ' + data.name + '\n' +
+      'Organization: ' + data.organization + '\n' +
+      'Email: ' + data.email + '\n' +
+      'Represents: ' + data.stakeholder + '\n\n' +
+      data.message;
+    window.location.href = 'mailto:hello@simba.africa'
+      + '?subject=' + encodeURIComponent('Partnership enquiry — ' + data.organization)
+      + '&body=' + encodeURIComponent(body);
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var fields = Array.prototype.slice.call(form.querySelectorAll('input,select,textarea'));
+    var allOk = fields.map(validField).every(Boolean);
+    if(!allOk){
+      var firstBad = form.querySelector('.field.invalid input,.field.invalid select,.field.invalid textarea');
+      if(firstBad) firstBad.focus();
+      return;
+    }
+    var data = {
+      name: form.name.value.trim(),
+      organization: form.organization.value.trim(),
+      email: form.email.value.trim(),
+      stakeholder: form.stakeholder.value,
+      message: form.message.value.trim()
+    };
+
+    // No endpoint configured yet → hand off to the visitor's email client with everything pre-filled.
+    if(!FORM_ENDPOINT){ mailtoFallback(data); return; }
+
+    submitBtn.disabled = true;
+    var original = submitBtn.textContent;
+    submitBtn.textContent = 'Sending…';
+    statusEl.className = 'form-status';
+
+    fetch(FORM_ENDPOINT, {
+      method:'POST',
+      headers:{'Accept':'application/json','Content-Type':'application/json'},
+      body: JSON.stringify(data)
+    })
+    .then(function(res){
+      if(!res.ok) throw new Error('bad response');
+      form.classList.add('sent');
+      showStatus('ok', "Thank you — your message has reached the SIMBA team. We'll be in touch shortly.");
+    })
+    .catch(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = original;
+      showStatus('bad', "Something went wrong sending your message. Please email hello@simba.africa instead.");
+    });
+  });
+})();
+</script>
+</body>
+</html>

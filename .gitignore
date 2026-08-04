@@ -1,0 +1,13 @@
+# Local agent / editor config
+.claude/
+
+# Source documents not needed for the site
+*.pdf
+
+# Dependencies / build output
+node_modules/
+.vercel/
+
+# OS files
+Thumbs.db
+.DS_Store
