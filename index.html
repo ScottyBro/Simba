@@ -103,7 +103,7 @@ button{font-family:inherit;cursor:pointer}
   font-weight:700;font-size:16px;border:2px solid transparent;
   transition:transform var(--dur) var(--ease),background var(--dur) var(--ease),
              box-shadow var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease);
-  cursor:pointer;line-height:1;
+  cursor:pointer;line-height:1;white-space:nowrap;
 }
 .btn .icon{width:19px;height:19px}
 .btn-primary{background:var(--gold);color:var(--navy);box-shadow:0 6px 16px rgba(229,169,60,.32)}
@@ -137,13 +137,14 @@ button{font-family:inherit;cursor:pointer}
 .brand-mark svg{width:22px;height:22px;stroke:var(--gold);stroke-width:2}
 .nav-links{display:flex;align-items:center;gap:4px}
 .nav-links a{
-  padding:9px 15px;border-radius:10px;font-weight:500;font-size:15.5px;color:var(--ink-600);
+  padding:9px 13px;border-radius:10px;font-weight:500;font-size:15px;color:var(--ink-600);white-space:nowrap;
   transition:color var(--dur) var(--ease),background var(--dur) var(--ease);
 }
 .nav-links a:hover{color:var(--navy);background:rgba(13,37,58,.06)}
 .nav-links a.active{color:var(--navy);font-weight:600}
 .nav-links a.active::after{content:"";display:block;height:2px;border-radius:2px;background:var(--gold);margin:5px 14px -2px}
 .nav-cta{display:flex;align-items:center;gap:10px}
+.nav-cta .btn-secondary{display:none} /* header keeps one CTA; "Become a Partner" lives in the hero */
 .nav-toggle{
   display:none;width:44px;height:44px;border-radius:11px;border:1px solid var(--line);
   background:var(--surface);color:var(--navy);align-items:center;justify-content:center;
@@ -490,6 +491,40 @@ section{padding:96px 0}
 .contact-form.sent .fgrid,.contact-form.sent .field,.contact-form.sent .btn,.contact-form.sent .form-note{display:none}
 
 /* ============================================================
+   IMAGERY / MEDIA
+   ============================================================ */
+/* Base figure: rounded, clipped, shadow, zero layout-shift via aspect-ratio */
+.media{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md);background:#E2E8F0;margin:0}
+.media img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s var(--ease);}
+.media:hover img{transform:scale(1.04)}
+.media-16x9{aspect-ratio:16/9}
+.media-4x3{aspect-ratio:4/3}
+.media-1x1{aspect-ratio:1/1}
+
+/* Cinematic caption band (Challenge) */
+.media-band{aspect-ratio:21/9;margin:0 0 52px}
+.media-band .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:28px 30px;
+  background:linear-gradient(0deg,rgba(13,37,58,.82),rgba(13,37,58,.35) 55%,transparent);
+  color:#fff;display:flex;align-items:flex-end;gap:12px;
+}
+.media-band .cap svg{width:22px;height:22px;stroke:var(--gold);flex:0 0 auto;margin-bottom:2px}
+.media-band .cap p{color:#fff;font-family:'Plus Jakarta Sans';font-weight:600;font-size:clamp(16px,2.4vw,21px);max-width:640px;line-height:1.35}
+
+/* Side-by-side media (AI Core) */
+.media-split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:44px}
+.media-split .media{aspect-ratio:5/4}
+
+/* Vision full-bleed background photo behind the centred copy */
+.vision{position:relative;isolation:isolate}
+.vision-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.vision .container{position:relative;z-index:1}
+.vision-bg img{width:100%;height:100%;object-fit:cover;opacity:.22}
+.vision-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(13,37,58,.82),rgba(18,48,73,.9));}
+
+/* ============================================================
    FOOTER
    ============================================================ */
 .footer{background:var(--navy);color:#fff;padding:60px 0 34px}
@@ -514,9 +549,7 @@ section{padding:96px 0}
   .stepper{grid-template-columns:1fr}
   .split,.pilot-grid{grid-template-columns:1fr;gap:36px}
   .footer-top{grid-template-columns:1fr 1fr}
-}
-@media (max-width:768px){
-  section{padding:68px 0}
+  /* Collapse the nav to a hamburger early enough that links + CTA never crowd */
   .nav-links,.nav-cta .btn{display:none}
   .nav-toggle{display:inline-flex}
   .header.menu-open .nav-links{
@@ -529,6 +562,9 @@ section{padding:96px 0}
   .header.menu-open .nav-links .nav-mobile-cta{
     display:inline-flex;justify-content:center;margin-top:10px;padding:14px 20px;
   }
+}
+@media (max-width:768px){
+  section{padding:68px 0}
   .g-3,.g-2,.comp-grid,.eco-grid,.pilot-stats{grid-template-columns:1fr}
   .ai .g-2{grid-template-columns:1fr}
   .responsible{flex-direction:column;text-align:center;align-items:center}
@@ -539,6 +575,10 @@ section{padding:96px 0}
   .contact-card{padding:48px 26px}
   .contact-grid{grid-template-columns:1fr;gap:32px}
   .step-panel .p-ic{display:none}
+  .media-split{grid-template-columns:1fr;gap:24px}
+  .media-split .media{aspect-ratio:16/10}
+  .media-band{aspect-ratio:4/3;margin-bottom:36px}
+  .media-band .cap{padding:20px}
 }
 @media (max-width:375px){
   body{font-size:16px}
@@ -684,6 +724,19 @@ section{padding:96px 0}
       <p class="lead">Across Africa, millions of people possess valuable skills, experience and ambition, yet remain disconnected from education, productive finance and meaningful employment.</p>
     </div>
 
+    <figure class="media media-band reveal">
+      <img
+        src="https://images.unsplash.com/photo-1688241319965-4276aac54bb0?auto=format&fit=crop&w=1400&q=70"
+        srcset="https://images.unsplash.com/photo-1688241319965-4276aac54bb0?auto=format&fit=crop&w=700&q=70 700w, https://images.unsplash.com/photo-1688241319965-4276aac54bb0?auto=format&fit=crop&w=1200&q=70 1200w, https://images.unsplash.com/photo-1688241319965-4276aac54bb0?auto=format&fit=crop&w=1800&q=70 1800w"
+        sizes="(max-width:1200px) 100vw, 1112px"
+        loading="lazy" decoding="async" width="1400" height="600"
+        alt="An African artisan at work in his workshop, holding a hand-crafted wooden piece — the kind of hard-won, practical skill that too often goes unrecorded." />
+      <figcaption class="cap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10 10 0 0 1 12 20C7 20 2.7 16.9 1 12a18 18 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c5 0 9.3 3.1 11 8a18 18 0 0 1-2.16 3.19M1 1l22 22"/></svg>
+        <p>Real, hard-won skills — the experience that too often goes unseen, unrecorded and unrewarded.</p>
+      </figcaption>
+    </figure>
+
     <div class="split">
       <ul class="problem-list reveal">
         <li>
@@ -817,6 +870,21 @@ section{padding:96px 0}
       <p class="lead">Artificial Intelligence is embedded throughout SIMBA to support better, faster and more inclusive decisions.</p>
     </div>
 
+    <div class="media-split reveal">
+      <figure class="media">
+        <img
+          src="https://images.unsplash.com/photo-1573167101669-476636b96cea?auto=format&fit=crop&w=1000&q=70"
+          srcset="https://images.unsplash.com/photo-1573167101669-476636b96cea?auto=format&fit=crop&w=600&q=70 600w, https://images.unsplash.com/photo-1573167101669-476636b96cea?auto=format&fit=crop&w=1000&q=70 1000w"
+          sizes="(max-width:900px) 100vw, 536px"
+          loading="lazy" decoding="async" width="1000" height="800"
+          alt="A diverse team gathered around a table with laptops, working through decisions together." />
+      </figure>
+      <div>
+        <h3 style="font-size:24px;margin-bottom:14px">Human judgement, amplified — never replaced.</h3>
+        <p style="color:var(--ink-600);font-size:16.5px">Behind every recommendation is a person. SIMBA's intelligence surfaces options, evidence and pathways, but people stay in the loop at every meaningful decision — so technology widens opportunity instead of narrowing it.</p>
+      </div>
+    </div>
+
     <div class="grid g-2">
       <div class="ai-cap reveal">
         <span class="ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
@@ -863,6 +931,14 @@ section{padding:96px 0}
 <!-- ============================ SECTION 7 — PILOT ============================ -->
 <section id="pilot">
   <div class="container">
+    <figure class="media media-16x9 reveal" style="margin-bottom:44px;max-height:340px">
+      <img
+        src="https://images.unsplash.com/photo-1627423896085-e3e694d88e40?auto=format&fit=crop&w=1400&q=70"
+        srcset="https://images.unsplash.com/photo-1627423896085-e3e694d88e40?auto=format&fit=crop&w=700&q=70 700w, https://images.unsplash.com/photo-1627423896085-e3e694d88e40?auto=format&fit=crop&w=1200&q=70 1200w, https://images.unsplash.com/photo-1627423896085-e3e694d88e40?auto=format&fit=crop&w=1800&q=70 1800w"
+        sizes="(max-width:1200px) 100vw, 1112px"
+        loading="lazy" decoding="async" width="1400" height="788"
+        alt="A classroom of Zimbabwean students eagerly raising their hands, representing the pilot's first cohort of participants." />
+    </figure>
     <div class="pilot-grid">
       <div>
         <div class="section-head reveal" style="margin-bottom:26px">
@@ -934,6 +1010,12 @@ section{padding:96px 0}
 
 <!-- ============================ SECTION 9 — VISION + FOUNDER ============================ -->
 <section class="vision" id="vision">
+  <div class="vision-bg" aria-hidden="true">
+    <img
+      src="https://images.unsplash.com/photo-1609413813146-8c8c0de33d89?auto=format&fit=crop&w=1600&q=65"
+      srcset="https://images.unsplash.com/photo-1609413813146-8c8c0de33d89?auto=format&fit=crop&w=900&q=65 900w, https://images.unsplash.com/photo-1609413813146-8c8c0de33d89?auto=format&fit=crop&w=1600&q=65 1600w"
+      sizes="100vw" loading="lazy" decoding="async" width="1600" height="1067" alt="" />
+  </div>
   <div class="container">
     <span class="eyebrow">Our Vision</span>
     <p class="vision-quote">Africa's greatest resource is not beneath its soil.<br><span class="em">It is within its people.</span></p>
